@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carrier-carve"
+version = "0.1.0"
+description = "Pluggable decoder for hidden payloads carried in files (RC4 marker tails, rolling XOR image tails, DWORD-chain XOR tables, registry blobs, signed configs)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "silverfox-oss" }]
+keywords = [
+  "file-carving", "malware-analysis", "dfir", "xor", "rc4",
+  "hidden-payload", "steganography-carving",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+verify = ["cryptography>=41"]
+
+[project.urls]
+Homepage = "https://github.com/lingxueji587-bot/carrier-carve"
+Issues = "https://github.com/lingxueji587-bot/carrier-carve/issues"
+
+[project.scripts]
+carrier-carve = "carrier_carve.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["carrier_carve*"]
