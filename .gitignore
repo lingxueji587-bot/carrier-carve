@@ -1,0 +1,6 @@
+﻿__pycache__/
+*.pyc
+*.bin
+!iocs/**/silverfox.stix.json
+.venv/
+out/
